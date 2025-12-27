@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <style>
+    :root{
+  --orange: #d85022;
+  --white: #fff;
+  --muted: #666;
+  --panel-width: 340px; /* panel width (matches screenshot feel for mobile) */
+  --container-max: 1200px;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset & helpers */
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; background:#fafafa; color:#111; -webkit-font-smoothing:antialiased}
+.container{ max-width:var(--container-max); margin:0 auto; padding:12px 18px }
+
+/* header */
+.site-header{ background:#fff; border-bottom:1px solid rgba(0,0,0,0.04) }
+.brand{ font-weight:700; color:var(--orange) }
+.header-actions{ float:right }
+.cart-btn{
+  background:var(--orange);
+  color:#fff;
+  border:0;
+  padding:10px 14px;
+  border-radius:22px;
+  font-weight:700;
+  cursor:pointer;
+  position:relative;
+}
+.cart-btn .badge{
+  background:#fff; color:var(--orange); border-radius:10px; padding:2px 6px; font-size:12px; margin-left:6px;
+}
+
+/* overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.34);
+  z-index:120;
+  opacity:0;
+  transition: opacity .18s ease;
+}
+.overlay[hidden]{ display:none }
+.overlay:not([hidden]){ opacity:1 }
+
+/* cart panel (off-canvas on right) */
+.cart-panel{
+  position:fixed;
+  top:12px;
+  right:12px;
+  width:var(--panel-width);
+  max-width:calc(100% - 24px);
+  height: calc(100% - 24px);
+  background:var(--white);
+  border-radius:18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  transform: translateX(110%);
+  transition: transform .26s cubic-bezier(.2,.9,.2,1);
+  z-index:130;
+  overflow:auto;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding:16px;
+}
+.cart-panel.open{ transform: translateX(0); }
+
+/* close button */
+.cart-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:36px; height:36px;
+  border-radius:50%;
+  border:2px solid rgba(0,0,0,0.12);
+  background:#fff;
+  font-size:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* content */
+.cart-inner{ padding-top:12px; padding-bottom:36px }
+.cart-title{ margin:4px 0 10px; font-size:20px; font-weight:700 }
+
+/* item */
+.cart-item{ display:flex; flex-direction:column; gap:12px; }
+
+/* qty row */
+.qty-row{ display:flex; align-items:center; gap:12px; }
+.qty-label{ font-weight:600; margin-right:6px }
+.qty-controls{ display:inline-flex; align-items:center; gap:8px; background:transparent }
+.qty-btn{
+  min-width:36px; height:30px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:#eee;
+  font-size:20px; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:4px;
+  cursor:pointer;
+}
+.qty-input{
+  width:46px; text-align:center; border-radius:8px;
+  padding:6px 8px; border:1px solid rgba(0,0,0,0.12); font-weight:700;
+}
+
+/* amount */
+.amount-row{ display:flex; align-items:center; justify-content:space-between; font-weight:600; font-size:16px; margin-top:6px }
+
+/* progress */
+.progress{ height:12px; background:#f6dede; border-radius:6px; overflow:hidden; margin-top:6px }
+.progress-bar{ height:100%; background:#f08b6a; width:0; transition: width .22s linear; }
+.progress-text{ font-size:13px; color:var(--orange); padding:6px 4px }
+
+/* Book now */
+.book-btn{
+  display:block;
+  width:100%;
+  background:var(--orange);
+  color:#fff;
+  border:0;
+  padding:12px 14px;
+  border-radius:28px;
+  font-weight:800;
+  font-size:18px;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+/* divider */
+.divider{ border:0; border-top:1px solid rgba(0,0,0,0.06); margin:12px 0 }
+
+/* offer box */
+.offer-box{
+  display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:12px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.99));
+}
+.offer-icon{ background:#f2f2f2; padding:10px; border-radius:10px; display:flex; align-items:center; justify-content:center }
+.offer-content strong{ display:block; font-weight:700 }
+.offer-content .muted{ color:#666; margin-top:4px; font-size:13px }
+.view-offers{ display:inline-block; margin-top:8px; color:var(--orange); text-decoration:none; font-weight:700 }
+
+/* promise box */
+.promise-box{ margin-top:8px; padding:18px; border-radius:12px; border:1px solid rgba(0,0,0,0.08); text-align:center }
+.promise-box h3{ margin:0 0 8px; font-size:18px; font-weight:700 }
+.promise-box ul{ list-style:none; padding:0; margin:0; text-align:left }
+.promise-box li{ padding:6px 0; font-weight:600 }
+
+/* small screens behavior */
+@media (max-width: 480px){
+  :root{ --panel-width: 92vw }
+  .cart-panel{ right:6px; left:auto; top:8px; bottom:8px; padding:12px }
+  .cart-close{ top:8px; right:8px }
+  .progress{ height:10px }
+}
+
+/* accessibility focus */
+.qty-btn:focus, .cart-close:focus, .book-btn:focus, .cart-btn:focus, .view-offers:focus { outline: 3px solid rgba(216,80,34,0.18); outline-offset:2px }
+    </style>
+</head>
+<body>
+  <div class="header-actions">
+        <button id="cartToggle" class="cart-btn" aria-controls="cartPanel" aria-expanded="false" aria-label="Open cart">
+          🛒 <span class="badge" aria-hidden="true">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+ 
+
+  <!-- Off-canvas overlay -->
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- Cart panel -->
+  <aside id="cartPanel" class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <button id="cartClose" class="cart-close" aria-label="Close cart">✕</button>
+
+    <div class="cart-inner">
+      <h2 id="cartTitle" class="cart-title">Cart</h2>
+
+      <div class="cart-item">
+        <div class="item-name">Bulb/tubelight holder installation</div>
+
+        <div class="qty-row">
+          <label class="qty-label">Add</label>
+          <div class="qty-controls" role="group" aria-label="Quantity controls">
+            <button class="qty-btn" data-action="decrease" aria-label="Decrease quantity">−</button>
+            <input type="text" class="qty-input" id="qty" value="1" inputmode="numeric" aria-live="polite" aria-label="Quantity" />
+            <button class="qty-btn" data-action="increase" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="amount-row">
+          <span>Amount:</span>
+          <strong id="amount">₹109</strong>
+        </div>
+
+        <div class="progress">
+          <div class="progress-bar" id="progressBar" aria-hidden="true" style="width: 45%"></div>
+        </div>
+        <div class="progress-text" id="progressText">Add ₹92 more to save on visitation fees</div>
+
+        <button id="bookNow" class="book-btn">Book now</button>
+
+        <hr class="divider">
+
+        <div class="offer-box">
+          <div class="offer-icon">⚙️</div>
+          <div class="offer-content">
+            <strong>Get visitation fees offer</strong>
+            <div class="muted">On orders above ₹200</div>
+            <a href="#" class="view-offers">View more offers</a>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="promise-box">
+          <h3>UC promise</h3>
+          <ul>
+            <li>Verified professionals</li>
+            <li>Hassle free booking</li>
+            <li>Transparent pricing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Simple cart panel behavior + quantity handling
+    (function () {
+      const cartToggle = document.getElementById('cartToggle');
+      const cartPanel = document.getElementById('cartPanel');
+      const overlay = document.getElementById('overlay');
+      const cartClose = document.getElementById('cartClose');
+
+      const qtyInput = document.getElementById('qty');
+      const amountEl = document.getElementById('amount');
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+
+      const PRICE = 109;   // base price per item
+      const THRESHOLD = 200;
+
+      function openCart() {
+        cartPanel.hidden = false;
+        overlay.hidden = false;
+        cartToggle.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(() => cartPanel.classList.add('open'));
+        // move focus in
+        cartClose.focus();
+      }
+
+      function closeCart() {
+        cartPanel.classList.remove('open');
+        cartToggle.setAttribute('aria-expanded', 'false');
+        overlay.hidden = true;
+        // wait for animation then hide for accessibility
+        cartPanel.addEventListener('transitionend', function hide() {
+          cartPanel.hidden = true;
+          cartPanel.removeEventListener('transitionend', hide);
+        });
+        cartToggle.focus();
+      }
+
+      cartToggle.addEventListener('click', () => {
+        const open = cartPanel.classList.contains('open');
+        if (open) closeCart(); else openCart();
+      });
+      cartClose.addEventListener('click', closeCart);
+      overlay.addEventListener('click', closeCart);
+
+      // keyboard: close with ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cartPanel.classList.contains('open')) closeCart();
+      });
+
+      // quantity controls
+      document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          const action = ev.currentTarget.dataset.action;
+          let qty = parseInt(qtyInput.value || '1', 10);
+          if (action === 'increase') qty = Math.min(99, qty + 1);
+          if (action === 'decrease') qty = Math.max(1, qty - 1);
+          qtyInput.value = qty;
+          updateAmounts();
+        });
+      });
+
+      // manual input
+      qtyInput.addEventListener('input', () => {
+        // sanitize non-digit chars
+        qtyInput.value = qtyInput.value.replace(/[^\d]/g, '');
+        if (qtyInput.value === '') return;
+        let val = parseInt(qtyInput.value, 10);
+        if (isNaN(val) || val < 1) val = 1;
+        qtyInput.value = Math.min(99, val);
+        updateAmounts();
+      });
+
+      function updateAmounts() {
+        const qty = parseInt(qtyInput.value || '1', 10);
+        const total = PRICE * qty;
+        amountEl.textContent = '₹' + total;
+
+        // progress to threshold
+        if (total >= THRESHOLD) {
+          progressBar.style.width = '100%';
+          progressText.textContent = 'You qualify for visitation fees offer!';
+          progressText.classList.add('success');
+        } else {
+          const diff = THRESHOLD - total;
+          const pct = Math.min(100, Math.round((total / THRESHOLD) * 100));
+          progressBar.style.width = pct + '%';
+          progressText.textContent = `Add ₹${diff} more to save on visitation fees`;
+          progressText.classList.remove('success');
+        }
+      }
+
+      // initial update
+      updateAmounts();
+    })();
+  </script>
+    
+</body>
+</html>

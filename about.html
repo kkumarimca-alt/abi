@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Electrician Booking Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+        <style>
+             :root {
+            --orange: #d85022;
+            --dark-orange: #c9441d;
+            --blue: #0f63b6;
+            --hero-dark: rgba(12, 20, 27, 0.95);
+            --muted: #f3f3f3;
+            --text: #111;
+            --white: #fff;
+            --card-radius: 20px;
+            --gap: 24px;
+            font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* utility container */
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 0;
+        }
+
+        .branding {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .branding .logo {
+            height: 48px;
+            display: block;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 18px;
+        }
+
+        /* Buttons on top */
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .btn-cta {
+            background: var(--orange);
+            color: #fff;
+            box-shadow: 0 6px 0 rgba(200, 80, 40, 0.12);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--orange);
+            border: 2px solid var(--orange);
+        }
+
+        /* main nav */
+        .main-nav {
+            background: var(--orange);
+            color: #fff;
+            padding: 18px 0;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-inner {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search {
+            background: #fff;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            border-radius: 32px;
+            width: 480px;
+            max-width: 52%;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .search input {
+            border: 0;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+:root{
+  --orange: #d85022;
+  --text: #111;
+  --muted: #6b6b6b;
+  --container-width: 1200px;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset & container */
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; color:var(--text); -webkit-font-smoothing:antialiased}
+img{display:block; max-width:100%}
+.container{ width: min(var(--container-width), calc(100% - 48px)); margin:0 auto; padding:28px 0; }
+
+/* Header */
+.site-header{ border-bottom:1px solid rgba(0,0,0,0.04); background:#fff }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:18px; padding:16px 0; }
+.branding{ display:flex; align-items:center; gap:12px }
+.logo{ height:44px }
+.brand-name{ color:var(--orange); font-weight:700 }
+
+/* Navigation */
+.main-nav a{ margin-left:18px; text-decoration:none; color:var(--text); font-weight:600; }
+.main-nav a.active{ color:var(--orange); }
+
+/* Page title & hero */
+.page-title{ font-size:34px; margin:0 0 10px; color:var(--orange); font-weight:800 }
+.lead{ font-size:22px; margin:0 0 22px; font-weight:600; max-width:900px; line-height:1.3 }
+
+/* Two column utility */
+.two-col{ display:grid; grid-template-columns: 1fr 1fr; gap:32px; align-items:center; }
+.reverse { direction: ltr; } /* used to visually reverse order by placing media second in markup */
+.reverse-on-mobile { }   /* placeholder class for clarity */
+
+/* Hero media */
+.hero-media img{ width:100%; border-radius:6px; box-shadow: 0 10px 28px rgba(0,0,0,0.08) }
+
+/* Who / license list */
+.license-list{ margin-top:14px; padding-left:0; list-style:none; }
+.license-list li{ margin:8px 0; font-weight:600 }
+
+/* Services overview */
+.services-overview h2{ margin-top:0; font-size:26px; font-weight:800 }
+.services-overview p{ line-height:1.7; color:var(--muted); font-weight:500 }
+
+/* Image grid (small thumbnails) */
+.image-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-top:26px; }
+.image-grid img{ height:220px; object-fit:cover; border-radius:8px; }
+
+/* Commitment */
+.commitment h2{ margin-top:0; font-size:26px; font-weight:800 }
+.commitment p{ color:var(--muted); line-height:1.7; font-weight:500 }
+
+/* CTA band */
+.cta-band{ background:var(--orange); border-radius:14px; padding:28px; margin-top:28px; }
+.cta-inner{ display:flex; align-items:center; justify-content:space-between; gap:20px; color:#fff }
+.cta-inner h2{ margin:0; font-size:24px; font-weight:800; color:#fff }
+.cta-phone{ background:#fff; color:var(--orange); padding:12px 22px; border-radius:999px; font-weight:800; text-decoration:none }
+
+
+/* Responsive */
+@media (max-width: 1100px){
+  .two-col{ grid-template-columns:1fr; }
+  .image-grid{ grid-template-columns: repeat(2, 1fr); }
+  .hero-media{ order:-1 } /* stack image above text on smaller screens for hero */
+  .lead{ font-size:18px }
+  .page-title{ font-size:28px }
+  .cta-inner{ flex-direction:column; text-align:center; gap:12px }
+}
+
+@media (max-width:700px){
+  .image-grid{ grid-template-columns:1fr; }
+  .license-list li{ font-size:15px }
+  .page-title{ font-size:24px }
+  .lead{ font-size:16px }
+  .container{ padding:18px 12px }
+}
+  /* Footer base */
+        .site-footer {
+            background-color: #c9441d;
+            color: var(--text);
+            position: relative;
+            padding: 48px 20px;
+          
+        }
+
+        /* inner grid */
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr 1fr 1fr;
+            gap: var(--col-gap);
+            align-items: start;
+        }
+
+        /* Left column */
+        .col-about .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .logo {
+            width: 110px;
+            height: auto;
+            display: block;
+        }
+        .logo-wrap img{
+            width: 100px;
+        }
+
+        .brand {
+            font-weight: 700;
+            color: #fff;
+            font-size: 15px;
+            opacity: 0.95;
+            margin-left: 4px
+        }
+
+        /* description */
+        .desc {
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+            max-width: 360px;
+            margin: 0 0 18px 0;
+            font-size: 15px;
+        }
+
+        /* social icons */
+        .socials {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .social {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg);
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform .14s ease, background .14s;
+        }
+
+        .social:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.18)
+        }
+
+        /* Column headings and lists */
+        .col-title {
+            margin: 4px 0 12px;
+            font-size: 18px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .link-list,
+        .contact-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .link-list li {
+            margin-bottom: 10px;
+        }
+
+        .link-list a {
+            color: var(--muted-text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .link-list a:hover {
+            color: #fff;
+            text-decoration: underline
+        }
+
+        /* contact list styling */
+        .contact-list li {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+            color: var(--muted-text);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .contact-list .ico {
+            color: var(--muted-text);
+            opacity: 0.95;
+            margin-right: 6px
+        }
+
+        .contact-link {
+            color: var(--muted-text);
+            text-decoration: none
+        }
+
+        .contact-link:hover {
+            color: #fff;
+            text-decoration: underline
+        }
+
+        /* small centered controls (visual) */
+        .footer-controls {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 12px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .ctrl {
+            width: 64px;
+            height: 40px;
+            border-radius: 14px;
+            border: 0;
+            background: rgba(0, 0, 0, 0.56);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .ctrl:active {
+            transform: translateY(1px)
+        }
+
+        .arrow {
+            font-size: 20px;
+            line-height: 1
+        }
+
+        /* responsive */
+        @media (max-width: 980px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px
+            }
+
+            .col-about .desc {
+                max-width: 100%
+            }
+        }
+
+        @media (max-width: 620px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                text-align: left
+            }
+
+            .footer-controls {
+                left: auto;
+                right: 14px;
+                transform: none;
+                bottom: 16px
+            }
+
+            .ctrl {
+                width: 48px;
+                height: 36px;
+                border-radius: 12px;
+                font-size: 16px
+            }
+        }
+        </style>
+</head>
+<body>
+      <!-- Header / Top bar -->
+    <header class="site-header">
+        <div class="topbar">
+            <div class="container header-inner">
+                <div class="branding">
+                    <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams logo" class="logo">
+                    <span class="brand-name">Electric dreams</span>
+                </div>
+
+                <div class="top-actions">
+                    <a href="tel:+9112345676890" class="btn btn-cta">Call(+91)12345676890</a>
+                    <a href="#" class="btn btn-outline">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main nav with search -->
+        <nav class="main-nav">
+            <div class="container nav-inner">
+                <div class="search">
+                    <span class="icon">🔍</span>
+                    <input type="search" placeholder="Search electricians" aria-label="Search electricians">
+                </div>
+
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services ▾</a></li>
+                    <li><a href="emergency.html">Emergency electrican</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="area.html">Areas we services</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="cart.html">Cart<span class="cart-badge">1</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+  
+  <main>
+    <!-- About hero -->
+    <section class="about-hero container">
+      <div class="two-col reverse-on-mobile">
+        <div class="col hero-text">
+          <h1 class="page-title">About Electric Dreams</h1>
+          <p class="lead">We are here to provide tailored solutions that meet your unique electrical needs.</p>
+        </div>
+</section>
+
+    <!-- Who we are -->
+    <section class="who container">
+      <div class="two-col">
+        <div class="col">
+          <img class="who-photo" src="IMG_20250619_175018_245.jpg">
+        </div>
+
+        <div class="col">
+          <h2>Who we are ?</h2>
+          <p>Electric dreams Group was founded with a passion for powering the community responsibly. We are a team of licensed Master Electricians and certified specialists in solar, air conditioning, and thermal imaging, dedicated to delivering the highest standard of service.</p>
+
+          <ul class="license-list" aria-label="Licenses and accreditations">
+            <li><strong>Electrical Contractors License:</strong> 12356</li>
+            <li><strong>Solar Accreditation Australia:</strong> Sg7638297</li>
+            <li><strong>Refrigeration License:</strong> L109876</li>
+            <li><strong>Communication License:</strong> T37634</li>
+            <li>Cat1 Vibration Analysis</li>
+            <li>Cat 1 Infrared Thermal Imaging</li>
+            <li>Member of Master Electricians</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Services (alternate layout) -->
+    <section class="services-overview container">
+      <div class="two-col reverse">
+        <div class="col">
+          <h2>Our Services</h2>
+          <p>Our comprehensive range of services is designed to address a wide variety of energy needs across residential, commercial, and industrial sectors. From electrical installations and solar systems to EV charging stations, thermal imaging, and industrial lighting — we offer solutions that meet immediate requirements and support long-term sustainability.<br>We work with leading brands like Clipsal,Tesla, and Solar Edge to ensure our clients receive the best products on the market.Whether you're looking to save on energy costs, reduce environmental impact, or enhance your property's value,we have the expertise and tools to make it happen.</p>
+        </div>
+
+        <div class="col">
+          <img src="IMG_20250619_174830_146.jpg">
+        </div>
+      </div>
+</section>
+
+    <!-- Commitment section -->
+      <section class="commitment container">
+        <div class="two-col">
+        <div class="col">
+          <img src="IMG_20250619_174751_917.jpg"alt="Men Handshake">
+        </div>
+     <div class="col">
+          <h2>Our Commitment to You</h2>
+          <p>At Electric dreams Solutions Group, client satisfaction isn’t just a goal; it’s the foundation of our business. We're committed to transparent communication, exceptional customer service, and craftsmanship that lasts. From the initial consultation to project completion, we keep our clients informed every step of the way, ensuring questions are answered, timelines are clear, and expectations are met.</p>
+          <p>Our reputation is built on trust and quality, and we take pride in every project we undertake. We’re here to make your transition to efficient, sustainable energy as smooth and rewarding as possible.</p>
+        </div>
+        
+      </div>
+ </section>
+
+    <!-- CTA band -->
+    <section class="cta-band container">
+      <div class="cta-inner">
+        <h2>Get in Touch with Electric Dreams Electrical Today</h2>
+        <a class="cta-phone" href="tel:+9112345676890">Call(+91)12345676890</a>
+      </div>
+    </section>
+  </main>
+   <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo" aria-label="Site footer">
+        <div class="footer-inner">
+
+            <!-- Left column: logo + description + social -->
+            <div class="col col-about">
+                
+                <div class="logo-wrap" aria-hidden="true">
+                   <img src="IMG_20250618_142909_276-removebg-preview.png"alt="logo">
+                    <div class="brand">Electric dreams</div>
+                </div>
+
+                <p class="desc">
+                    Voltaic Electrical provides expert residential, commercial, and emergency electrical services across
+                    Perth.
+                </p>
+
+                <div class="socials" aria-label="Social links">
+                    <a class="social" href="#" aria-label="Instagram">
+                        <!-- Instagram simple icon -->
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <path d="M17.5 6.5h.01"></path>
+                        </svg>
+                    </a>
+
+                    <a class="social" href="#" aria-label="Google business">
+                        <!-- simple "G" circle -->
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6">
+                            </circle>
+                            <path d="M9.5 13.5c0-.6.1-1.1.4-1.6l.6-.9 2.9.1" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services column -->
+            <div class="col">
+                <h4 class="col-title">Services</h4>
+                <ul class="link-list" aria-label="Services list">
+                    <li><a href="#">Lighting</a></li>
+                    <li><a href="#">Private Power Poles</a></li>
+                    <li><a href="#">Smoke Alarms</a></li>
+                    <li><a href="#">EV Chargers</a></li>
+                    <li><a href="#">Air Conditioning</a></li>
+                    <li><a href="#">Thermographic Imaging</a></li>
+                    <li><a href="#">View All</a></li>
+                </ul>
+            </div>
+
+            <!-- Company column -->
+            <div class="col">
+                <h4 class="col-title">Company</h4>
+                <ul class="link-list" aria-label="Company list">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Service Areas</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact column -->
+            <div class="col col-contact">
+                <h4 class="col-title">Get in Touch</h4>
+
+                <ul class="contact-list">
+                    <li>
+                        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path d="M12 2C8.7 2 6 4.7 6 8c0 4.4 6 12 6 12s6-7.6 6-12c0-3.3-2.7-6-6-6z" fill="none"
+                                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <span>Location, Chennai</span>
+                    </li>
+
+                    <li>
+                        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path
+                                d="M22 16.92V21a1 1 0 0 1-1.11 1A19 19 0 0 1 3 4.11 1 1 0 0 1 4 3h4.09a1 1 0 0 1 1 .75c.12.69.36 1.7.76 2.96a1 1 0 0 1-.24 1l-1.27 1.27a14 14 0 0 0 6.58 6.58l1.27-1.27a1 1 0 0 1 1-.24c1.26.4 2.27.64 2.96.76a1 1 0 0 1 .75 1V22z"
+                                fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <a class="contact-link" href="tel:+911234567890">(+91)1234567890</a>
+                    </li>
+
+                    <li>
+                        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <a class="contact-link" href="mailto:support@electricdreams.com">Support@electricdreams.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- centered small carousel controls (visual only) -->
+        <div class="footer-controls" aria-hidden="true">
+            <button class="ctrl"><span class="arrow">‹</span></button>
+            <button class="ctrl"><span class="arrow">›</span></button>
+        </div>
+    </footer>
+
+
+</body>
+</html>

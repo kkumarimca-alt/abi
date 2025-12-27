@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Electrician Booking Site</title>
+    <style>
+        :root {
+            --orange: #d85022;
+            --dark-orange: #c9441d;
+            --blue: #0f63b6;
+            --hero-dark: rgba(12, 20, 27, 0.95);
+            --muted: #f3f3f3;
+            --text: #111;
+            --white: #fff;
+            --card-radius: 20px;
+            --gap: 24px;
+            font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* utility container */
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 0;
+        }
+
+        .branding {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .branding .logo {
+            height: 48px;
+            display: block;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 18px;
+        }
+
+        /* Buttons on top */
+        .top-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .btn-cta {
+            background: var(--orange);
+            color: #fff;
+            box-shadow: 0 6px 0 rgba(200, 80, 40, 0.12);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--orange);
+            border: 2px solid var(--orange);
+        }
+
+        /* main nav */
+        .main-nav {
+            background: var(--orange);
+            color: #fff;
+            padding: 18px 0;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-inner {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search {
+            background: #fff;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            border-radius: 32px;
+            width: 480px;
+            max-width: 52%;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .search input {
+            border: 0;
+            outline: none;
+            font-size: 16px;
+            width: 100%;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+            align-items: center;c
+        }
+
+        .menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        :root{
+  --container-max: 1200px;     /* same container size used across the pages */
+  --orange: #d85022;
+  --muted: #777;
+  --bg: #fff;
+  --panel-border: rgba(0,0,0,0.18);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Reset + container */
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; background:var(--bg); color:#111}
+img{display:block; max-width:100%}
+.container{ width: min(var(--container-max), calc(100% - 48px)); margin:0 auto; padding:28px 0; }
+
+/* header */
+.site-header{ background:#fff; border-bottom:1px solid rgba(0,0,0,0.04) }
+.header-inner{ display:flex; align-items:center; justify-content:flex-start; padding:12px 0; gap:18px }
+.logo{ height:36px }
+.brand{ color:var(--orange); font-weight:700 }
+
+/* page title */
+.page-title{
+  text-align:center;
+  margin:18px 0 32px;
+  font-weight:800;
+  font-size:22px;
+}
+
+/* shared panel styles */
+.panel{
+  background:#fff;
+  border-radius:20px;
+  border: 1px solid var(--panel-border);
+  padding:22px;
+  margin:18px 0;
+  box-shadow: 0 12px 18px rgba(0,0,0,0.12);
+  display:flex;
+  align-items:center;
+}
+
+/* small panel layout */
+.small-panel{
+  gap:22px;
+  align-items:flex-start;
+}
+.panel-left{ flex:0 0 72px; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; }
+.avatar-circle{
+  width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:2px solid rgba(0,0,0,0.12); background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(255,255,255,0.02));
+}
+.panel-body{ flex:1 1 auto; padding-right:8px; }
+.panel-body h2{ margin:0 0 8px; font-size:16px; font-weight:700 }
+.field-inline .label{ display:block; font-weight:700; margin-bottom:10px }
+.field-inline input{
+  width:320px;
+  max-width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:2px solid rgba(0,0,0,0.12);
+  font-weight:600;
+  font-size:15px;
+}
+.field-inline .hint{ margin-top:8px; color:var(--orange); font-size:13px; font-weight:600 }
+
+/* right (button) area */
+.panel-right{ flex:0 0 130px; display:flex; align-items:center; justify-content:center; padding-left:8px; }
+.btn{ display:inline-block; cursor:pointer; font-weight:800; border:0; text-decoration:none; }
+.btn-primary{
+  background:var(--orange);
+  color:#fff;
+  padding:10px 22px;
+  border-radius:20px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+}
+
+/* large panel specifics */
+.large-panel{
+  flex-direction:column;
+  padding:26px;
+}
+.panel-title{ text-align:center; margin:4px 0 20px; font-size:18px; font-weight:800 }
+
+/* two-column sign grid with vertical divider */
+.sign-grid{
+  display:grid;
+  grid-template-columns: 1fr 12px 1fr;
+  gap:18px;
+  align-items:start;
+}
+
+/* column basics */
+.col{ padding:6px 12px; }
+.field{ display:block; margin-bottom:14px; }
+.label{ display:block; margin-bottom:10px; font-weight:700 }
+input[type="text"], input[type="tel"], input[type="email"], input[type="password"]{
+  width:100%;
+  padding:14px 16px;
+  border-radius:12px;
+  border:2px solid rgba(0,0,0,0.12);
+  font-weight:600;
+  outline:none;
+  font-size:15px;
+}
+
+/* divider style */
+.divider{
+  width:1px;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.18), rgba(0,0,0,0.08));
+  border-radius:1px;
+  min-height:220px;
+  justify-self:center;
+  margin-top:6px;
+}
+
+/* buttons inside panels */
+.actions-left{ margin-top:6px; }
+.btn-verify{
+  background:var(--orange);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:22px;
+  border:0;
+  font-weight:700;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+}
+
+/* right actions align bottom */
+.actions-right{ margin-top:6px; display:flex; justify-content:flex-start; }
+.actions-right .btn-primary{ align-self:flex-end }
+
+/* helpers */
+.site-footer{ padding:24px 0; text-align:center; color:var(--muted); border-top:1px solid rgba(0,0,0,0.04) }
+
+/* focus styles */
+input:focus{ box-shadow: 0 6px 18px rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.18); }
+.btn:focus, .btn-primary:focus, .btn-verify:focus{ outline:3px solid rgba(216,80,34,0.18); outline-offset:2px }
+
+/* Responsive */
+@media (max-width: 1000px){
+  .panel{ padding:18px; border-radius:16px }
+  .field-inline input{ width:240px }
+  .sign-grid{ grid-template-columns: 1fr; }
+  .divider{ display:none }
+  .panel-right{ flex:0 0 auto; margin-top:12px; }
+}
+@media (max-width: 520px){
+  .container{ padding-left:16px; padding-right:16px }
+  .field-inline input{ width:100% }
+  .panel-left{ display:none } /* hide avatar area on very small screens to save space */
+  .panel-right{ justify-content:flex-end }
+  .btn-primary{ padding:10px 16px }
+}
+  /* Footer base */
+        .site-footer {
+            background-color: #c9441d;
+            color: var(--text);
+            position: relative;
+            padding: 48px 20px;
+          
+        }
+
+        /* inner grid */
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr 1fr 1fr;
+            gap: var(--col-gap);
+            align-items: start;
+        }
+
+        /* Left column */
+        .col-about .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .logo {
+            width: 110px;
+            height: auto;
+            display: block;
+        }
+        .logo-wrap img{
+            width: 100px;
+        }
+
+        .brand {
+            font-weight: 700;
+            color: #fff;
+            font-size: 15px;
+            opacity: 0.95;
+            margin-left: 4px
+        }
+
+        /* description */
+        .desc {
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+            max-width: 360px;
+            margin: 0 0 18px 0;
+            font-size: 15px;
+        }
+
+        /* social icons */
+        .socials {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .social {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg);
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform .14s ease, background .14s;
+        }
+
+        .social:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.18)
+        }
+
+        /* Column headings and lists */
+        .col-title {
+            margin: 4px 0 12px;
+            font-size: 18px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .link-list,
+        .contact-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .link-list li {
+            margin-bottom: 10px;
+        }
+
+        .link-list a {
+            color: var(--muted-text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .link-list a:hover {
+            color: #fff;
+            text-decoration: underline
+        }
+
+        /* contact list styling */
+        .contact-list li {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+            color: var(--muted-text);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .contact-list .ico {
+            color: var(--muted-text);
+            opacity: 0.95;
+            margin-right: 6px
+        }
+
+        .contact-link {
+            color: var(--muted-text);
+            text-decoration: none
+        }
+
+        .contact-link:hover {
+            color: #fff;
+            text-decoration: underline
+        }
+
+        /* small centered controls (visual) */
+        .footer-controls {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 12px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .ctrl {
+            width: 64px;
+            height: 40px;
+            border-radius: 14px;
+            border: 0;
+            background: rgba(0, 0, 0, 0.56);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .ctrl:active {
+            transform: translateY(1px)
+        }
+
+        .arrow {
+            font-size: 20px;
+            line-height: 1
+        }
+
+        /* responsive */
+        @media (max-width: 980px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px
+            }
+
+            .col-about .desc {
+                max-width: 100%
+            }
+        }
+
+        @media (max-width: 620px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                text-align: left
+            }
+
+            .footer-controls {
+                left: auto;
+                right: 14px;
+                transform: none;
+                bottom: 16px
+            }
+
+            .ctrl {
+                width: 48px;
+                height: 36px;
+                border-radius: 12px;
+                font-size: 16px
+            }
+        }
+
+      </style>
+</head>
+
+<body>
+    <!-- Header / Top bar -->
+    <header class="site-header">
+        <div class="topbar">
+            <div class="container header-inner">
+                <div class="branding">
+                    <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams logo" class="logo">
+                    <span class="brand-name">Electric dreams</span>
+                </div>
+
+                <div class="top-actions">
+                    <a href="tel:+9112345676890" class="btn btn-cta">Call(+91)12345676890</a>
+                    <a href="#" class="btn btn-outline">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main nav with search -->
+        <nav class="main-nav">
+            <div class="container nav-inner">
+                <div class="search">
+                    <span class="icon">🔍</span>
+                    <input type="search" placeholder="Search electricians" aria-label="Search electricians">
+                </div>
+
+                <ul class="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services ▾</a></li>
+                    <li><a href="emergency.html">Emergency electrican</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="area.html">Areas we services</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="cart.html">Cart<span class="cart-badge">1</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+  <main class="container">
+    <h1 class="page-title">Account Log in or Sign in</h1>
+
+    <!-- small login panel -->
+    <section class="panel small-panel" aria-labelledby="login-heading">
+      <div class="panel-left" aria-hidden="true">
+        <div class="avatar-circle" title="user">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="3" stroke-width="1.6"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <h2 id="login-heading">Log in to book your services</h2>
+
+        <label class="field-inline">
+          <span class="label">Enter Phone Number</span>
+          <input type="tel" placeholder="Phone number" aria-label="Phone number">
+          <div class="hint">Enter mobile number, we will send a verfication code</div>
+        </label>
+      </div>
+
+      <div class="panel-right">
+        <button class="btn btn-primary">Log in</button>
+      </div>
+    </section>
+
+    <!-- large sign-in panel -->
+    <section class="panel large-panel" aria-labelledby="signin-heading">
+      <h2 id="signin-heading" class="panel-title">Sign In with email or mobile number</h2>
+
+      <div class="sign-grid">
+        <!-- left column -->
+        <div class="col col-left">
+          <label class="field">
+            <span class="label">Phone Number</span>
+            <input type="tel" placeholder="Phone number" aria-label="Phone number for verification">
+          </label>
+
+          <div class="actions-left">
+            <button class="btn btn-verify">Verify</button>
+          </div>
+        </div>
+
+        <!-- divider -->
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- right column -->
+        <div class="col col-right">
+          <label class="field">
+            <span class="label">Email address</span>
+            <input type="email" placeholder="Email id" aria-label="Email address">
+          </label>
+
+          <label class="field">
+            <span class="label">Password</span>
+            <input type="password" placeholder="10 digit" aria-label="Password">
+          </label>
+
+          <div class="actions-right">
+            <button class="btn btn-primary">Sign in</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+   <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo" aria-label="Site footer">
+        <div class="footer-inner">
+
+            <!-- Left column: logo + description + social -->
+            <div class="col col-about">
+                
+                <div class="logo-wrap" aria-hidden="true">
+                   <img src="IMG_20250618_142909_276-removebg-preview.png"alt="logo">
+                    <div class="brand">Electric dreams</div>
+                </div>
+
+                <p class="desc">
+                    Voltaic Electrical provides expert residential, commercial, and emergency electrical services across
+                    Perth.
+                </p>
+
+                <div class="socials" aria-label="Social links">
+                    <a class="social" href="#" aria-label="Instagram">
+                        <!-- Instagram simple icon -->
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <path d="M17.5 6.5h.01"></path>
+                        </svg>
+                    </a>
+
+                    <a class="social" href="#" aria-label="Google business">
+                        <!-- simple "G" circle -->
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6">
+                            </circle>
+                            <path d="M9.5 13.5c0-.6.1-1.1.4-1.6l.6-.9 2.9.1" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services column -->
+            <div class="col">
+                <h4 class="col-title">Services</h4>
+                <ul class="link-list" aria-label="Services list">
+                    <li><a href="#">Lighting</a></li>
+                    <li><a href="#">Private Power Poles</a></li>
+                    <li><a href="#">Smoke Alarms</a></li>
+                    <li><a href="#">EV Chargers</a></li>
+                    <li><a href="#">Air Conditioning</a></li>
+                    <li><a href="#">Thermographic Imaging</a></li>
+                    <li><a href="#">View All</a></li>
+                </ul>
+            </div>
+
+            <!-- Company column -->
+            <div class="col">
+                <h4 class="col-title">Company</h4>
+                <ul class="link-list" aria-label="Company list">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Service Areas</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact column -->
+            <div class="col col-contact">
+                <h4 class="col-title">Get in Touch</h4>
+
+                <ul class="contact-list">
+                    <li>
+                        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path d="M12 2C8.7 2 6 4.7 6 8c0 4.4 6 12 6 12s6-7.6 6-12c0-3.3-2.7-6-6-6z" fill="none"
+                                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <span>Location, Chennai</span>
+                    </li>
+
+                    <li>
+                        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path
+                                d="M22 16.92V21a1 1 0 0 1-1.11 1A19 19 0 0 1 3 4.11 1 1 0 0 1 4 3h4.09a1 1 0 0 1 1 .75c.12.69.36 1.7.76 2.96a1 1 0 0 1-.24 1l-1.27 1.27a14 14 0 0 0 6.58 6.58l1.27-1.27a1 1 0 0 1 1-.24c1.26.4 2.27.64 2.96.76a1 1 0 0 1 .75 1V22z"
+                                fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <a class="contact-link" href="tel:+911234567890">(+91)1234567890</a>
+                    </li>
+
+                    <li>
+                        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <a class="contact-link" href="mailto:support@electricdreams.com">Support@electricdreams.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- centered small carousel controls (visual only) -->
+        <div class="footer-controls" aria-hidden="true">
+            <button class="ctrl"><span class="arrow">‹</span></button>
+            <button class="ctrl"><span class="arrow">›</span></button>
+        </div>
+    </footer>
+
+</body>
+
+</html>
